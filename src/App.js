@@ -1,25 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
-
+import React, { useState } from "react";
+import "./App.css";
+import ContactForm from "./components/ContactForm";
+import ContactList from "./components/ContactList";
+import SearchBar from "./components/SearchBar";
 function App() {
+  const [contacts, setContacts] = useState([]);
+  const [search, setSearch] = useState("");
+  const addContact = (contact) => {
+    setContacts([...contacts, contact]);
+  };
+  const filteredContacts = contacts.filter(
+    (contact) =>
+      contact.name.toLowerCase().includes(search.toLowerCase()) ||
+      contact.company.toLowerCase().includes(search.toLowerCase())
+  );
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h1>React Contact Cards Manager</h1>
+      <SearchBar search={search} setSearch={setSearch} />
+      <ContactForm addContact={addContact} />
+      <ContactList contacts={filteredContacts} />
     </div>
   );
 }
-
 export default App;
